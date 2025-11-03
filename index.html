@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jose Pablo | Portafolio</title>
+  <meta name="description" content="Portafolio de desarrollador de software: proyectos, habilidades y contacto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f14;          /* fondo principal (oscuro elegante) */
+      --bg-soft: #121821;     /* secciones */
+      --card: #0f1620;
+      --text: #e6edf3;        /* texto principal */
+      --muted: #a9b4c0;       /* texto secundario */
+      --primary: #68ad45;     /* Pantone 376 C aproximado */
+      --accent: #4cc9f0;      /* acento frío */
+      --border: #1f2937;      /* bordes sutiles */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-lg: 22px;
+      --gap: 18px;
+      --transition: 220ms ease;
+    }
+
+    /* Tema claro (opcional, con toggle) */
+    :root.light{
+      --bg: #f6f7fb;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --text: #0b1220;
+      --muted: #5e6a78;
+      --primary: #68ad45;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow: 0 10px 24px rgba(2,6,23,.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(76,201,240,.12), transparent 60%),
+                  radial-gradient(1000px 500px at 120% 10%, rgba(104,173,69,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      scroll-behavior:smooth;
+    }
+
+    /* Header / Navbar */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: saturate(1.2) blur(8px);
+      background: color-mix(in oklab, var(--bg-soft) 70%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav__inner{max-width:1160px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:12px;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.4px}
+    .brand__dot{width:10px; height:10px; background:var(--primary); border-radius:50%; box-shadow:0 0 0 4px color-mix(in oklab, var(--primary) 25%, transparent)}
+    .spacer{flex:1}
+    .nav a{color:var(--muted); text-decoration:none; font-weight:600; padding:8px 12px; border-radius:12px; transition:background var(--transition), color var(--transition)}
+    .nav a:hover{background: color-mix(in oklab, var(--primary) 20%, transparent); color: var(--text)}
+
+    .btn{display:inline-flex; align-items:center; justify-content:center; font-weight:700; border:1px solid var(--border); padding:10px 14px; border-radius:14px; gap:10px; transition: all var(--transition); cursor:pointer; text-decoration:none; color:var(--text)}
+    .btn--primary{background:linear-gradient(135deg, var(--primary), color-mix(in oklab, var(--primary) 70%, #2b5d1d)); border-color: transparent; color:#0b140b}
+    .btn--primary:hover{transform: translateY(-2px)}
+    .btn--ghost:hover{background: color-mix(in oklab, var(--text) 6%, transparent)}
+
+    /* Layout */
+    .container{max-width:1160px; margin:0 auto; padding:28px 18px}
+    section{padding:26px 0}
+    .section__title{font-size: clamp(22px, 2.6vw, 30px); margin:0 0 12px; letter-spacing:.3px}
+    .section__sub{color:var(--muted); margin:0 0 18px}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:24px; align-items:center}
+    .hero__card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:28px; box-shadow: var(--shadow)}
+    .hero h1{font-size: clamp(28px, 5vw, 44px); line-height:1.1; margin:0 0 14px}
+    .hero p{color:var(--muted); margin:0 0 24px}
+    .stack{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{border:1px solid var(--border); background: color-mix(in oklab, var(--text) 4%, transparent); padding:6px 10px; border-radius:999px; font-size:.9rem}
+
+    .hero__aside{display:grid; gap:18px}
+    .stat{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px}
+    .stat b{font-size:1.25rem}
+
+    /* Proyectos */
+    .filterbar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+    .filterbar .btn{padding:8px 12px; font-weight:600}
+
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap)}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow: var(--shadow); display:flex; flex-direction:column}
+    .thumb{aspect-ratio:16/9; background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 20%, transparent), color-mix(in oklab, var(--primary) 18%, transparent)); position:relative}
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .card__body{padding:16px}
+    .card__title{margin:0 0 6px; font-size:1.05rem}
+    .card__desc{margin:0 0 12px; color:var(--muted)}
+    .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding:0 16px 16px}
+    .tag{font-size:.85rem; border:1px dashed var(--border); color:var(--muted); padding:4px 8px; border-radius:999px}
+    .card__actions{display:flex; gap:10px; padding:0 16px 16px}
+
+    /* Sobre mí */
+    .about{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
+    .about__box{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow: var(--shadow)}
+
+    /* Contacto */
+    .contact{
+      background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 10%, transparent), transparent 40%);
+      border:1px solid var(--border); border-radius:var(--radius-lg);
+      padding:22px; display:grid; gap:14px
+    }
+    .social{display:flex; gap:10px; flex-wrap:wrap}
+
+    /* Footer */
+    footer{padding:24px 18px; color:var(--muted); border-top:1px solid var(--border); text-align:center}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns: 1fr}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      .about{grid-template-columns: 1fr}
+    }
+    @media (max-width: 600px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    /* Entradas suaves */
+    .reveal{opacity:0; transform: translateY(8px); transition: opacity 500ms ease, transform 500ms ease}
+    .reveal.show{opacity:1; transform: translateY(0)}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <div class="brand"><span class="brand__dot"></span> Jose Pablo</div>
+      <div class="spacer"></div>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+      <button class="btn btn--ghost" id="themeToggle" aria-label="Cambiar tema">🌗</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="container">
+    <section class="hero">
+      <div class="hero__card reveal">
+        <h1>Desarrollador de Software <span style="color:var(--primary)">Full‑Stack</span></h1>
+        <p>Construyo aplicaciones web y móviles con foco en rendimiento y buen diseño.
+           Experiencia con Blazor, React Native, SQL y reportes (JasperSoft).</p>
+        <div class="stack" aria-label="Tecnologías destacadas">
+          <span class="chip">Blazor</span>
+          <span class="chip">C# / .NET</span>
+          <span class="chip">React Native</span>
+          <span class="chip">Kotlin</span>
+          <span class="chip">MySQL / SQL Server</span>
+          <span class="chip">Tailwind / Bootstrap</span>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn--ghost" href="https://github.com/Pablo-Platero" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="hero__aside">
+        <div class="stat reveal"><b>+12</b><br/>Proyectos y ejercicios</div>
+        <div class="stat reveal"><b>1 año</b><br/>Experiencia con Blazor</div>
+        <div class="stat reveal"><b>SQL</b><br/>Consultas, reportes y optimización</div>
+      </div>
+    </section>
+  </header>
+
+  <!-- PROYECTOS -->
+  <main class="container" id="proyectos">
+    <h2 class="section__title">Proyectos</h2>
+    <p class="section__sub">Selección de proyectos reales y demos. Filtra por tecnología.</p>
+
+    <div class="filterbar" id="filterbar">
+      <!-- Botones generados por JS -->
+    </div>
+
+    <div class="grid" id="projectsGrid" aria-live="polite"></div>
+  </main>
+
+  <!-- SOBRE MI -->
+  <section class="container" id="sobre-mi">
+    <h2 class="section__title">Sobre mí</h2>
+    <div class="about">
+      <div class="about__box reveal">
+        <h3 style="margin-top:0">Hola, soy Jose Pablo 👋</h3>
+        <p>Soy desarrollador full‑stack con enfoque en <b>JavaScript</b>, <b>.NET</b> y bases de datos <b>MySQL/SQL Server/Postgres</b>. También construyo apps móviles con <b>React Native</b> y <b>Kotlin</b>.
+        Me gusta crear interfaces limpias y optimizadas, con atención al detalle y buenas prácticas.</p>
+        <p>He participado en diversos proyectos académicos y personales que abarcan desde aplicaciones móviles y sistemas web hasta herramientas interactivas con inteligencia artificial, siempre buscando aprender nuevas tecnologías y mejorar mis habilidades día a día.</p>
+      </div>
+      <div class="about__box reveal">
+        <h3 style="margin-top:0">Habilidades</h3>
+        <div class="stack">
+          <span class="chip">C#</span>
+          <span class="chip">.NET / Blazor</span>
+          <span class="chip">Entity Framework</span>
+          <span class="chip">React Native</span>
+          <span class="chip">Kotlin</span>
+          <span class="chip">HTML/CSS/JS</span>
+          <span class="chip">Tailwind / Bootstrap</span>
+          <span class="chip">MySQL / SQL Server</span>
+          <span class="chip">JasperSoft Studio</span>
+          <span class="chip">Git / GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="container" id="contacto">
+    <h2 class="section__title">Contacto</h2>
+    <div class="contact reveal">
+      <p class="section__sub" style="margin:0">¿Hablamos de un proyecto o entrevista?</p>
+      <div class="social">
+        <a class="btn" >📧 Email:: josepabloplaterosanchez@gmail.com</a>
+        <a class="btn" href="www.linkedin.com/in/jose-pablo-platero-sánchez-968309367" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <a class="btn" href="https://github.com/Pablo-Platero" target="_blank" rel="noopener">🐙 GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Jose Pablo — Portafolio.
+  </footer>
+
+  <script>
+    // ====== DATA: Edita y agrega tus proyectos aquí ======
+    const projects = [
+      {
+        title: "Control de Vehículos (Municipalidad)",
+        desc: "Módulos de carros, motos y maquinaria. Registro por placa, estados Activo/Inactivo, modales y alertas.",
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop",
+        tech: ["Blazor", ".NET", "Entity Framework", "MySQL"],
+        links: {
+          code: "https://github.com/SebastianRCCR/Proyecto_MuniCarManager.git"
+        }
+      },
+    {
+      title: "Campaña Publicitaria",
+      desc: "Proyecto colaborativo con dos compañeros donde se diseñó y programó una campaña digital completa, integrando material visual, landing page y métricas de alcance.",
+      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop",
+      tech: ["HTML", "CSS", "JavaScript"],
+      links: {  code: "https://github.com/Keneth-F/campannia_publicitaria.git" }
+      },
+      {
+       title: "API Dogs (React,TypeScript)",
+       desc: "Aplicación web en React que consume una API de razas de perros, mostrando tarjetas con imágenes, búsqueda y detalles dinámicos.",
+       image: "https://www.reconquista.com.ar/wp-content/uploads/2023/07/3ebb11c52cc00503cd0a7c6ae031f0c5.jpg",
+       tech: ["React", "API", "JavaScript"],
+       links: {  code: "https://github.com/Pablo-Platero/ApiDogs.git" }
+       },
+      {
+      title: "QualityCheck",
+      desc: "Aplicación desarrollada en JavaScript, TypeScript y C# para analizar registros CSV, validar datos y generar reportes de control de calidad.",
+      image: "https://th.bing.com/th/id/R.8cc1c84544ab2d82403543159a3b49ed?rik=ZbXGSiZLVuHCDg&pid=ImgRaw&r=0",
+      tech: ["JavaScript", "TypeScript", "C#"],
+      links: {  code: "https://github.com/Pablo-Platero/QualityCheck.git" }
+      },
+      {
+     title: "Chatbot (JS)",
+     desc: "Chatbot inteligente desarrollado en JavaScript con interfaz web, respuestas dinámicas y almacenamiento local para personalización.",
+     image: "https://www.themestotal.com/wp-content/uploads/2023/04/114232-755-chatbot1.png",
+     tech: ["JavaScript", "HTML", "CSS"],
+     links: {  code: "https://github.com/Pablo-Platero/Chatbot.git" }
+     },
+     {
+      title: "Login (React,TypeScript)",
+      desc: "Pantalla de inicio de sesión desarrollada en React con validación de formularios, manejo de estado y diseño responsivo.",
+      image: "https://image.freepik.com/vector-gratis/formulario-iniciar-sesion-colorido-creativo_23-2147727235.jpg",
+      tech: ["React", "JavaScript", "CSS"],
+      links: {  code: "https://github.com/Pablo-Platero/Login.git" }
+     },
+      {
+        title: "App Rick & Morty (API)",
+        desc: "Listados, tarjetas y detalles con DrawerNavigation.",
+        image: "https://th.bing.com/th/id/R.bb21feb3f914a1f5f78d47a040417612?rik=v5dyIwyMIGfYbA&pid=ImgRaw&r=0",
+        tech: ["React Native", "API"],
+        links: {  code: "https://github.com/Pablo-Platero/Rick.git" }
+      },
+          {
+        title: "Pagina WEB Taller(JavaScript)",
+        desc: "Pagina web de taller muestra sus servicios,contactos y sobre el taller,tambien tiene diseño administratico",
+        image: "https://images.pexels.com/photos/4116291/pexels-photo-4116291.jpeg?cs=srgb&dl=pexels-jose-ricardo-barraza-morachis-4116291.jpg&fm=jpg",
+        tech: ["React Native", "API"],
+        links: {  code: "https://github.com/Pablo-Platero/Pagina-web-taller.git" }
+      }
+    ];
+
+    // ====== Render ======
+    const grid = document.getElementById('projectsGrid');
+    const filterbar = document.getElementById('filterbar');
+
+    function renderProjects(filter = 'Todos'){
+      grid.innerHTML = '';
+      const list = projects.filter(p => filter === 'Todos' || p.tech.includes(filter));
+      for(const p of list){
+        const card = document.createElement('article');
+        card.className = 'card reveal';
+        card.setAttribute('data-tech', p.tech.join(','));
+        card.innerHTML = `
+          <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.title}">` : ''}</div>
+          <div class="card__body">
+            <h3 class="card__title">${p.title}</h3>
+            <p class="card__desc">${p.desc}</p>
+          </div>
+          <div class="tags">${p.tech.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="card__actions">
+            ${p.links?.demo ? `<a class="btn btn--ghost" href="${p.links.demo}" target="_blank" rel="noopener">Demo</a>`: ''}
+            ${p.links?.code ? `<a class="btn btn--ghost" href="${p.links.code}" target="_blank" rel="noopener">Código</a>`: ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+      revealObserve();
+    }
+
+    function renderFilters(){
+      const allTech = new Set(['Todos']);
+      projects.forEach(p => p.tech.forEach(t => allTech.add(t)));
+      filterbar.innerHTML = '';
+      [...allTech].forEach((t, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn ' + (i === 0 ? 'btn--primary' : 'btn--ghost');
+        btn.textContent = t;
+        btn.addEventListener('click', () => {
+          [...filterbar.children].forEach(c => c.classList.remove('btn--primary'));
+          btn.classList.add('btn--primary');
+          renderProjects(t);
+        });
+        filterbar.appendChild(btn);
+      });
+    }
+
+    // ====== Theme Toggle (persistencia) ======
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    function applyTheme(){
+      const saved = localStorage.getItem('theme');
+      if(saved === 'light') root.classList.add('light');
+    }
+    function toggleTheme(){
+      root.classList.toggle('light');
+      localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+    }
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // ====== Animación reveal al hacer scroll ======
+    let revealObserver;
+    function revealObserve(){
+      if(revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    }
+
+    // ====== Init ======
+    document.getElementById('year').textContent = new Date().getFullYear();
+    applyTheme();
+    renderFilters();
+    renderProjects('Todos');
+    revealObserve();
+  </script>
+</body>
+</html>
